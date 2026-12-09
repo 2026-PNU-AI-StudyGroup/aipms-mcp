@@ -5,7 +5,6 @@
 
 - 서버 주소: `https://aipms.pusan.ac.kr/api/mcp` (Streamable HTTP, 부산대 계정 OAuth 로그인)
 - 자세한 안내: https://aipms.pusan.ac.kr/mcp
-- MCP 레지스트리 이름: `io.github.2026-PNU-AI-StudyGroup/aipms`
 
 이 저장소에는 설치 설정과 사용 안내만 있습니다. 서버는 AIPMS 가 직접 운영합니다.
 
@@ -79,14 +78,10 @@ codex mcp login aipms
 AI 도구에는 이메일, 전화번호 같은 연락처를 넘기지 않습니다. 연결은 AIPMS 내 계정 화면에서 언제든 끊을 수 있습니다.
 처리방침: https://aipms.pusan.ac.kr/privacy
 
-## 레지스트리 올리기 (관리자용)
+## MCP 레지스트리 (보류)
 
-`server.json` 의 `version` 을 올리고 같은 이름의 태그를 올리면 GitHub Actions 가 공식 MCP 레지스트리에 올립니다.
-
-```
-git tag v1.0.0
-git push origin v1.0.0
-```
+공식 MCP 레지스트리 등록은 보류 중입니다. 레지스트리는 서버 주소가 학교 내부 IP 로도 풀리면 받지 않는데, `aipms.pusan.ac.kr` 은 교내 접속 때문에 내부 주소를 함께 씁니다.
+설치는 위 방법으로 하면 됩니다. 등록에 쓸 `server.json` 과 GitHub Actions(`.github/workflows/publish.yml`)는 남겨 두었습니다. 조건이 바뀌면 `server.json` 의 `version` 과 같은 태그(`v1.0.1` 등)를 올리면 됩니다.
 
 ## English
 
