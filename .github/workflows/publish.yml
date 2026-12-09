@@ -1,0 +1,45 @@
+name: Publish to MCP Registry
+
+# v 로 시작하는 태그를 올리면 server.json 을 공식 MCP 레지스트리에 올린다.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # 레지스트리가 조직 이름(io.github.2026-PNU-AI-StudyGroup)을 GitHub OIDC 로 확인한다
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.23
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check server.json version matches tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          test "v$(jq -r .version server.json)" = "${GITHUB_REF_NAME}" || { echo "server.json version 과 태그가 다릅니다"; exit 1; }
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          file="mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSLo "$file" "$base/$file"
+          curl -fsSLo "$file.sigstore.json" "$base/$file.sigstore.json"
+          cosign verify-blob "$file" \
+            --bundle "$file.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+          tar xzf "$file" mcp-publisher
+          rm "$file" "$file.sigstore.json"
+
+      - name: Authenticate to MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server to MCP Registry
+        run: ./mcp-publisher publish
