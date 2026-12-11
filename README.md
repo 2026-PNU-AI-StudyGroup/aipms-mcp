@@ -20,9 +20,13 @@ AI 도구에게 이렇게 말해도 됩니다.
 https://aipms.pusan.ac.kr/mcp 보고 AIPMS MCP 설치해줘
 ```
 
+![AIPMS 설치 안내 페이지](docs/images/install-page.png)
+
 ### Claude (claude.ai, 데스크톱 앱)
 
-설정 > 커넥터 > 사용자 지정 커넥터 추가에서 주소에 `https://aipms.pusan.ac.kr/api/mcp` 를 넣고 연결합니다.
+AIPMS 내 계정 > AI 연결에서 [Claude에 연결] 을 누르면 커넥터 창이 열립니다. 직접 넣으려면 설정 > 커넥터 > 사용자 지정 커넥터 추가에서 주소에 `https://aipms.pusan.ac.kr/api/mcp` 를 넣습니다.
+
+![AIPMS 내 계정의 AI 연결](docs/images/account-ai-connection.png)
 
 ### Claude Code
 
