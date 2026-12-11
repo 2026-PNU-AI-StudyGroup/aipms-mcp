@@ -63,15 +63,50 @@ codex mcp login aipms
 
 ## 할 수 있는 일
 
-| 누구 | 도구 |
+### 모두
+
+| 이렇게 말하면 | 쓰는 도구 |
 |---|---|
-| 모두 | 내 프로젝트 목록과 빈 칸, 프로젝트 자세히 보기, 알림 보기 |
-| 학생 | 쇼케이스 채우기(소개 글, 시연 영상, GitHub, 서비스 링크, 대표 이미지), 파일 올리기, 보고서 내기와 댓글, 할 일, 팀 게시판 |
-| 교수 | 받은 지원서 보기와 선정, 승인 기다리는 보고서 보기와 승인 또는 수정 요청, 자료 내려받기 |
-| 관리자 | 프로그램 현황(늦은 보고서, 빈 쇼케이스), 프로젝트 등록 승인, 투표 집계, 공지 초안, 프로그램 전체 내려받기 |
+| "내 프로젝트 마감이랑 빈 칸 알려줘" | `list_my_projects`, `get_project` |
+| "새 알림 있어?" | `list_notifications` |
+| "보고서 파일 내려받아 줘" | `get_download_link` |
+
+### 학생
+
+| 이렇게 말하면 | 쓰는 도구 |
+|---|---|
+| "README 보고 소개 글 채워줘" | `update_showcase` (소개 글, 시연 영상, GitHub, 서비스 링크) |
+| "README 첫 그림을 대표 이미지로 해줘" | `set_thumbnail_from_github`, 또는 `create_upload` 후 `set_thumbnail` |
+| "이 PDF 를 중간 보고서로 내줘" | `create_upload`, `submit_report` |
+| "보고서 피드백 보여 주고 답글 달아줘" | `get_reports`, `add_report_feedback` |
+| "할 일에 발표 자료 만들기 추가해줘" | `get_team`, `add_task`, `set_task_done` |
+| "팀 게시판에 회의 일정 올려줘" | `post_team_discussion` |
+
+### 교수
+
+| 이렇게 말하면 | 쓰는 도구 |
+|---|---|
+| "받은 지원서 정리해 줘" | `list_applications`, `get_application` |
+| "이 학생 선정해 줘" | `decide_application` |
+| "승인 기다리는 보고서 요약해 줘" | `list_review_queue`, `get_download_link` |
+| "이 보고서 승인해 줘" | `decide_report` |
+| "담당 팀 중 늦은 보고서 있어?" | `get_status_overview` |
+
+### 관리자
+
+| 이렇게 말하면 | 쓰는 도구 |
+|---|---|
+| "프로그램 현황 알려줘" (늦은 보고서, 빈 쇼케이스) | `get_status_overview` |
+| "등록 승인 기다리는 프로젝트 보여 줘" | `list_project_approvals`, `decide_project_approval` |
+| "투표 순위 알려줘" | `get_vote_results` |
+| "마감 안내 공지 초안 써 줘" | `draft_announcement` |
+| "프로그램 전체 자료 zip 으로 줘" | `get_download_link` (kind program) |
+
+관리자는 교수 도구(지원서 선정, 보고서 승인)도 모든 프로젝트에 대해 씁니다.
 
 권한은 웹과 같습니다. 웹에서 못 하는 일은 AI 로도 못 합니다.
 보고서 내기, 지원서 선정, 승인처럼 되돌리기 어려운 일은 AI 가 내용을 먼저 보여 주고 확인을 받은 뒤에 합니다. 공지는 초안 링크만 만들고 게시는 사람이 합니다.
+임시 학생 계정의 프로젝트는 투표 집계와 심사에서 빠집니다.
 
 ## 개인정보
 
@@ -87,7 +122,7 @@ AI 도구에는 이메일, 전화번호 같은 연락처를 넘기지 않습니�
 
 MCP server for AIPMS, the project management system of Pusan National University.
 Remote endpoint `https://aipms.pusan.ac.kr/api/mcp` (Streamable HTTP, OAuth with a PNU account).
-Students, professors, and admins can check projects, fill showcases, submit and review reports, and draft announcements from their AI tools.
+Students can fill showcases, submit reports, and manage tasks and team posts. Professors can select applicants and approve reports. Admins can check program status, approve project registrations, see vote results, and draft announcements. Admins can also use the professor tools on every project.
 Install guide: https://aipms.pusan.ac.kr/mcp
 
 ## License

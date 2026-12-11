@@ -35,6 +35,7 @@ description: 부산대학교 AIPMS(프로젝트 관리 시스템) 프로젝트�
 - `list_review_queue`: 마지막 버전이 아직 승인되지 않은 보고서. 파일은 `get_download_link` 로 받아 읽고 요약해 준다.
 - `decide_report`: 승인 또는 수정 요청(의견 필수). 결과와 의견을 보여 주고 확인받은 뒤 처리한다.
 - 보고서에 의견만 남길 때는 `add_report_feedback`, 팀 전체 자료는 `get_download_link`(kind project).
+- 관리자도 이 도구를 쓴다. 관리자에게는 모든 프로젝트의 지원서와 보고서가 나온다.
 
 ## 관리자
 
